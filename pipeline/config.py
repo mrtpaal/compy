@@ -15,12 +15,13 @@ EMTA_PAGE = ("https://www.emta.ee/eraklient/amet-uudised-ja-kontakt/"
 
 # allika võti -> (leht, href-i regex, kas võib olla mitu faili)
 SOURCES = {
-    "rik_lihtandmed": (RIK_PAGE,  r"ettevotja_rekvisiidid__lihtandmed\.csv\.zip$", False),
-    "rik_yldandmed":  (RIK_PAGE,  r"1\.aruannete_yldandmed_kuni_\d{8}\.zip$", False),
-    "rik_emtak":      (RIK_PAGE,  r"2\.EMTAK_myygitulu_kuni_\d{8}\.zip$", False),
-    "rik_elemendid":  (RIK_PAGE,  r"4\.(\d{4})_aruannete_elemendid_kuni_\d{8}\.zip$", True),
-    "emta_jooksev":   (EMTA_PAGE, r"tasutud_maksud_kaesolev_aasta\.csv(?:\.zip)?$", False),
-    "emta_varasem":   (EMTA_PAGE, r"tasutud_maksud_varasemad_aastad\.csv(?:\.zip)?$", False),
+    # RIK-i veebileht (Drupal) lisab uuesti üles laaditud samanimelisele failile järelliite "_0", "_1" jne.
+    "rik_lihtandmed": (RIK_PAGE,  r"ettevotja_rekvisiidid__lihtandmed(?:_\d+)?\.csv\.zip$", False),
+    "rik_yldandmed":  (RIK_PAGE,  r"1\.aruannete_yldandmed_kuni_\d{8}(?:_\d+)?\.zip$", False),
+    "rik_emtak":      (RIK_PAGE,  r"2\.EMTAK_myygitulu_kuni_\d{8}(?:_\d+)?\.zip$", False),
+    "rik_elemendid":  (RIK_PAGE,  r"4\.(\d{4})_aruannete_elemendid_kuni_\d{8}(?:_\d+)?\.zip$", True),
+    "emta_jooksev":   (EMTA_PAGE, r"tasutud_maksud_kaesolev_aasta(?:_\d+)?\.csv(?:\.zip)?$", False),
+    "emta_varasem":   (EMTA_PAGE, r"tasutud_maksud_varasemad_aastad(?:_\d+)?\.csv(?:\.zip)?$", False),
 }
 
 # Kasutame ainult neid aruandeaastaid (None = kõik, mis lehel on)
