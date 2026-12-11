@@ -69,7 +69,14 @@ Testimine ilma internetita: `python tests/make_sample_data.py tests/sample && py
 Kõik URL-mustrid, veerunimed ja elementide kaardistus on failis `pipeline/config.py`.
 Kaardistamata aruande elemendid on näha `meta.json` väljal `kaardistamata_elemendid`.
 
-## Isikute hulgiotsing (ainult sinu arvutis)
+## Isikute hulgiotsing
+
+**Brauseris (soovitatav):** ava `isikud.html` (Compy päises „Isikute otsing“), vali isikute CSV ja lohista
+RIK-i avaandmete lehelt alla laetud kolm zip-faili (kaardile kantud isikud, osanikud, lihtandmed).
+Failid töödeldakse ainult brauseris (Web Worker, voona), midagi ei saadeta ega salvestata ning leht ise
+ei sisalda isikuandmeid. 2000 isikut × kogu register ≈ 20–40 s.
+
+### Käsurea variant (ainult sinu arvutis)
 
 Otsib CSV-failis olevatele isikutele seotud ettevõtted RIK-i avaandmetest: juhtorganid ja muud
 registrikaardile kantud isikud (`kaardile_kantud_isikud`) ning osanikud (`osanikud`). See osa **ei ole**
