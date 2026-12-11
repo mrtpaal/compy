@@ -1,0 +1,11 @@
+# ehituse ja vahemälu failid
+.cache/
+site/data/
+dist_static/
+__pycache__/
+tests/sample/
+tests/isikud_sample/
+
+# isikuotsingu sisend- ja tulemusfailid ei tohi kunagi repos olla
+*_tulemus.csv
+isikud/

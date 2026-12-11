@@ -24,6 +24,14 @@ SOURCES = {
     "emta_varasem":   (EMTA_PAGE, r"tasutud_maksud_varasemad_aastad(?:_\d+)?\.csv(?:\.zip)?$", False),
 }
 
+# Isikuotsingu allikad (pipeline/persons.py). NB! Neid EI laeta alla avaliku veebilehe töövoos:
+# isikuotsing käib ainult kasutaja enda arvutis ja isikuandmeid ei avaldata.
+PERSON_SOURCES = {
+    "rik_lihtandmed": SOURCES["rik_lihtandmed"],
+    "rik_kaardil":    (RIK_PAGE, r"ettevotja_rekvisiidid__kaardile_kantud_isikud(?:_\d+)?\.json\.zip$", False),
+    "rik_osanikud":   (RIK_PAGE, r"ettevotja_rekvisiidid__osanikud(?:_\d+)?\.json\.zip$", False),
+}
+
 # Kasutame ainult neid aruandeaastaid (None = kõik, mis lehel on)
 MIN_REPORT_YEAR = None
 

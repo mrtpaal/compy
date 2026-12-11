@@ -43,11 +43,12 @@ def _get(url: str, **kw) -> requests.Response:
     raise RuntimeError("unreachable")
 
 
-def discover() -> dict[str, list[dict]]:
-    """Tagastab {allika_võti: [{url, filename, year?}]}. Katkeb, kui midagi ei leita."""
+def discover(sources: dict | None = None) -> dict[str, list[dict]]:
+    """Tagastab {allika_võti: [{url, filename, year?}]}. Katkeb, kui midagi ei leita.
+    sources: vaikimisi veebilehe allikad (config.SOURCES); isikuotsing annab oma nimekirja."""
     pages: dict[str, list[str]] = {}
     found: dict[str, list[dict]] = {}
-    for key, (page, pattern, multi) in SOURCES.items():
+    for key, (page, pattern, multi) in (sources or SOURCES).items():
         if page not in pages:
             p = _Links()
             p.feed(_get(page).text)

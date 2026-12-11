@@ -68,3 +68,37 @@ Testimine ilma internetita: `python tests/make_sample_data.py tests/sample && py
 
 Kõik URL-mustrid, veerunimed ja elementide kaardistus on failis `pipeline/config.py`.
 Kaardistamata aruande elemendid on näha `meta.json` väljal `kaardistamata_elemendid`.
+
+## Isikute hulgiotsing (ainult sinu arvutis)
+
+Otsib CSV-failis olevatele isikutele seotud ettevõtted RIK-i avaandmetest: juhtorganid ja muud
+registrikaardile kantud isikud (`kaardile_kantud_isikud`) ning osanikud (`osanikud`). See osa **ei ole**
+avalikul veebilehel: RIK-i isikufailid laetakse otse sinu arvutisse (`.cache/isikud`) ja tulemus tekib
+sisendfaili kõrvale. Midagi ei laadita GitHubi.
+
+**Sisend** (`;` või `,`, päiserida võib olla):
+
+```
+Isiku nimi;Sünnikuupäev;Isikukood
+Jaan Tamm;15.05.1980;
+Mari-Liis Kask;;48001010000
+;;12345678
+```
+
+| Rida | Kuidas otsitakse |
+|---|---|
+| nimi + sünnikuupäev / isikukood | nime järgi (täpitähed, järjekord ja suurtähed ei loe); sünniaeg kitsendab ainult välismaalastel |
+| ainult 8-kohaline kood | registrikood: kus see ettevõte on osanik või juhtorganis |
+| ainult nimi või ainult isikukood | jäetakse vahele (põhjus tulemuses) |
+
+RIK-i avaandmetes pole alates 1.11.2024 isikukoode ega eestlaste sünniaegu. Samanimelised eri isikud
+eristatakse RIK-i varjunimelise isikuvõtme järgi (`isik_nr`, `isikuid_selle_nimega`).
+
+**Käivitamine Windowsis:** lohista CSV-fail faili `otsi_isikuid.bat` peale.
+Käsurealt: `python -m pipeline.persons isikud.csv [--ainult-kehtivad] [--uuenda]`.
+
+Esimesel korral laetakse alla ~200 MB ja ehitatakse indeks (mõni minut); edasi on otsing kiire ja
+RIK-ist laetakse uuesti alles siis, kui fail on muutunud (kontroll kord ööpäevas).
+
+Tulemus (`<sisend>_tulemus.csv`, avaneb Excelis) on isikuandmed: hoia seda vaid seal, kus selle
+töötlemiseks on alus, ja ära lisa repo kausta (`.gitignore` välistab `*_tulemus.csv`).
