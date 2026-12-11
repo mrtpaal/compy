@@ -94,7 +94,12 @@ figcaption { font-size: 13.5px; font-weight: 500; margin-bottom: 8px; }
 footer { padding: 20px clamp(16px, 4vw, 48px) 40px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); }
 footer p { margin: 4px 0; max-width: 100ch; }
 
+.topright { justify-self: end; display: flex; align-items: center; gap: 18px; }
+.navlink { font-size: 14px; color: var(--muted); text-decoration: none; }
+.navlink:hover { color: var(--ink); }
+
 @media (max-width: 760px) {
+  .topright { justify-self: start; }
   .top { grid-template-columns: 1fr; gap: 10px; position: static; }
   .status { justify-self: start; }
 }

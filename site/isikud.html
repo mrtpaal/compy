@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compy – isikute otsing</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="isikud.css">
+</head>
+<body>
+<header class="top top-simple">
+  <a class="brand" href="./">Compy</a>
+  <nav class="nav"><a href="./">Ettevõtted</a><a href="isikud.html" aria-current="page">Isikute otsing</a></nav>
+</header>
+
+<main class="persons">
+  <h1>Isikute otsing</h1>
+  <p class="lead">Leia isikute nimekirjale nendega seotud ettevõtted: juhatuse ja nõukogu liikmed, prokuristid
+    ja muud registrikaardile kantud isikud ning osanikud. Kõik failid töödeldakse selles brauseris.
+    Midagi ei saadeta kuhugi ega salvestata.</p>
+
+  <ol class="steps">
+    <li class="step" id="step-list">
+      <h2>Isikute nimekiri</h2>
+      <p class="hint">CSV veergudega <code>nimi ; sünnikuupäev ; isikukood</code>. Igal real peab olema nimi ja
+        sünnikuupäev või isikukood. Isikukoodi veergu võib panna ka 8-kohalise registrikoodi: siis otsitakse,
+        kus see ettevõte on osanik või juhtorganis.</p>
+      <div class="pick">
+        <label class="btn"><input type="file" id="csv" accept=".csv,.txt,text/csv" hidden>Vali CSV-fail</label>
+        <span class="or">või kleebi read allolevasse kasti</span>
+      </div>
+      <textarea id="paste" rows="5" spellcheck="false" placeholder="Jaan Tamm;15.05.1980;&#10;Mari-Liis Kask;;48001010000&#10;;;12345678"></textarea>
+      <p class="summary" id="list-summary" aria-live="polite"></p>
+    </li>
+
+    <li class="step" id="step-data">
+      <h2>RIK-i avaandmed</h2>
+      <p class="hint">Lae alla kolm faili <a href="https://avaandmed.ariregister.rik.ee/et/avaandmete-allalaadimine"
+        target="_blank" rel="noopener">äriregistri avaandmete lehelt</a> ja lohista need siia. RIK uuendab neid
+        iga päev. Allalaadimine on tavaline failide salvestamine, midagi ei paigaldata.</p>
+      <ul class="files" id="files">
+        <li data-key="kaardil"><span class="dot"></span>
+          <a href="https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__kaardile_kantud_isikud.json.zip">Kaardile kantud isikud (JSON)</a>
+          <span class="st">puudub</span></li>
+        <li data-key="osanikud"><span class="dot"></span>
+          <a href="https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__osanikud.json.zip">Osanikud (JSON)</a>
+          <span class="st">puudub</span></li>
+        <li data-key="lihtandmed"><span class="dot"></span>
+          <a href="https://avaandmed.ariregister.rik.ee/sites/default/files/avaandmed/ettevotja_rekvisiidid__lihtandmed.csv.zip">Lihtandmed (CSV) – ettevõtete nimed</a>
+          <span class="st">puudub</span></li>
+      </ul>
+      <label class="drop" id="drop">
+        <input type="file" id="zips" accept=".zip" multiple hidden>
+        <strong>Lohista allalaetud zip-failid siia</strong><span>või klõpsa ja vali need</span>
+      </label>
+    </li>
+
+    <li class="step" id="step-run">
+      <h2>Otsing</h2>
+      <div class="pick">
+        <button type="button" class="btn primary" id="run" disabled>Otsi seotud ettevõtted</button>
+        <label class="chk"><input type="checkbox" id="only-active"> ainult kehtivad seosed</label>
+        <label class="chk"><input type="checkbox" id="only-found"> ainult leitud</label>
+      </div>
+      <div class="progress" id="progress" hidden>
+        <div class="bar"><span id="bar"></span></div><span id="plabel"></span>
+      </div>
+      <p class="summary" id="run-summary" aria-live="polite"></p>
+    </li>
+  </ol>
+
+  <section id="out" hidden>
+    <div class="out-head">
+      <h2>Tulemus</h2>
+      <button type="button" class="btn" id="dl">Laadi alla CSV</button>
+    </div>
+    <div class="scroll"><table class="res"><thead><tr>
+      <th>Rida</th><th>Sisend</th><th>Staatus</th><th>Isik</th><th>Leitud nimi</th><th>Ettevõte</th>
+      <th>Seos</th><th>Roll</th><th>Periood</th><th>Osalus</th><th>Märkus</th>
+    </tr></thead><tbody id="tbody"></tbody></table></div>
+    <p class="note" id="more"></p>
+  </section>
+
+  <p class="note">Piirangud: alates 1.11.2024 ei avalda RIK avaandmetes isikukoode ja eestlaste sünniaegu.
+    Seetõttu käib sobitamine nime järgi. Täpitähed, nimede järjekord ja suurtähed ei loe. Samanimelised eri isikud
+    eristatakse RIK-i varjunimelise isikuvõtme järgi (veerg „Isik“: 1/2, 2/2). Välismaalastel on sünniaeg
+    registris olemas ja see kitsendab otsingut. Tulemus sisaldab isikuandmeid: kasuta ja hoia seda ainult seal,
+    kus sul on selleks alus.</p>
+</main>
+<script src="isikud-lib.js"></script>
+<script src="isikud.js"></script>
+</body>
+</html>
